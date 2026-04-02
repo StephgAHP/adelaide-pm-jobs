@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>PM Jobs Board - Adelaide, South Australia</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface-2: #232735;
+    --border: #2e3345;
+    --text: #e4e6ed;
+    --text-muted: #8b90a0;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --green: #00b894;
+    --green-light: #55efc4;
+    --orange: #fdcb6e;
+    --red: #ff7675;
+    --blue: #74b9ff;
+    --pink: #fd79a8;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1a1040 0%, #0d1f3c 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(108,92,231,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(0,184,148,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  .hero h1 span { color: var(--accent-light); }
+  .hero .subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    position: relative;
+  }
+  .hero .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--green-light);
+  }
+  .stat .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Urgent banner */
+  .urgent-banner {
+    background: linear-gradient(90deg, rgba(253,121,168,0.12), rgba(253,203,110,0.12));
+    border: 1px solid rgba(253,203,110,0.25);
+    margin: 1.5rem auto;
+    max-width: 900px;
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+  }
+  .urgent-banner h3 {
+    color: var(--orange);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+  .urgent-banner ul { list-style: none; }
+  .urgent-banner li {
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .urgent-banner li::before {
+    content: '\26A0';
+    margin-right: 0.5rem;
+  }
+  .urgent-banner a { color: var(--orange); }
+
+  /* Nav tabs */
+  .nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 1rem;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.85rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav a:hover, .nav a.active {
+    color: var(--accent-light);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Main container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+
+  /* Section */
+  section {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 60px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .section-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section-header .badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .section-header .badge.green { background: var(--green); }
+  .section-header .badge.orange { background: #e17055; }
+  .section-header .badge.blue { background: #0984e3; }
+
+  /* Job cards */
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1rem;
+  }
+  .job-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+  }
+  .job-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .job-card .company {
+    font-size: 0.75rem;
+    color: var(--accent-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+  }
+  .job-card .title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.35;
+  }
+  .job-card .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+  .tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 99px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tag.location {
+    background: rgba(116,185,255,0.15);
+    color: var(--blue);
+  }
+  .tag.level {
+    background: rgba(108,92,231,0.15);
+    color: var(--accent-light);
+  }
+  .tag.closing {
+    background: rgba(255,118,117,0.15);
+    color: var(--red);
+  }
+  .tag.hot {
+    background: rgba(253,203,110,0.2);
+    color: var(--orange);
+  }
+  .tag.remote {
+    background: rgba(0,184,148,0.15);
+    color: var(--green-light);
+  }
+  .job-card .desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex: 1;
+    margin-bottom: 0.75rem;
+  }
+  .job-card .apply-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--accent-light);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .job-card .apply-link:hover { color: #fff; }
+  .job-card .apply-link svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.15s;
+  }
+  .job-card .apply-link:hover svg { transform: translateX(2px); }
+
+  /* Defence cluster card */
+  .cluster-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    grid-column: 1 / -1;
+  }
+  .cluster-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+  .cluster-item {
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+  }
+  .cluster-item .name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.15rem;
+  }
+  .cluster-item .info {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .cluster-item a {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-size: 0.78rem;
+  }
+
+  /* Company table / watchlist */
+  .watchlist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+  .watch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    transition: border-color 0.2s;
+  }
+  .watch-card:hover { border-color: var(--accent); }
+  .watch-card .name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+  .watch-card .sector {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+  .watch-card .funding {
+    font-size: 0.75rem;
+    color: var(--green-light);
+    font-weight: 500;
+  }
+  .watch-card a {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-size: 0.78rem;
+  }
+  .watch-card .hiring-badge {
+    display: inline-block;
+    background: rgba(0,184,148,0.2);
+    color: var(--green-light);
+    font-size: 0.68rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 99px;
+    font-weight: 600;
+    margin-top: 0.35rem;
+  }
+
+  /* Lot Fourteen */
+  .lot14-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .lot14-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .lot14-chip:hover { border-color: var(--accent); color: var(--text); }
+
+  /* Resource tables */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.75rem;
+  }
+  .resource-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    transition: border-color 0.2s;
+  }
+  .resource-card:hover { border-color: var(--accent); }
+  .resource-card .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .resource-card .icon.job { background: rgba(108,92,231,0.2); }
+  .resource-card .icon.startup { background: rgba(0,184,148,0.2); }
+  .resource-card .icon.govt { background: rgba(253,203,110,0.2); }
+  .resource-card .icon.agency { background: rgba(253,121,168,0.2); }
+  .resource-card .icon.vc { background: rgba(116,185,255,0.2); }
+  .resource-card .icon.community { background: rgba(162,155,254,0.2); }
+  .resource-card .rname {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.15rem;
+  }
+  .resource-card .rnote {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+  .resource-card a {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+
+  /* VC / Accelerator tables */
+  .vc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.75rem;
+  }
+  .vc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+  .vc-card .name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+  .vc-card .focus {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+  }
+  .vc-card .portfolio {
+    font-size: 0.78rem;
+    color: var(--blue);
+  }
+  .vc-card a {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-size: 0.78rem;
+  }
+
+  /* Salary bars */
+  .salary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  .salary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+  }
+  .salary-card .role { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .salary-bar-track {
+    background: var(--surface-2);
+    border-radius: 99px;
+    height: 8px;
+    margin-bottom: 0.35rem;
+    overflow: hidden;
+  }
+  .salary-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+  }
+  .salary-vals {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .salary-vals .highlight { color: var(--green-light); font-weight: 600; }
+
+  /* Adjacent titles */
+  .titles-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .title-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .title-chip:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .title-chip .count {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    margin-left: 0.3rem;
+  }
+
+  /* Tips */
+  .tips-list {
+    list-style: none;
+    counter-reset: tips;
+  }
+  .tips-list li {
+    counter-increment: tips;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1rem 1rem 3.25rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    font-size: 0.9rem;
+  }
+  .tips-list li::before {
+    content: counter(tips);
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .tips-list li strong { color: var(--text); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  /* Arrow SVG for links */
+  .arrow-svg { display: inline; vertical-align: middle; }
+
+  /* Mobile: tap targets, spacing, readable text */
+  @media (max-width: 768px) {
+    .hero { padding: 2rem 1rem 1.75rem; }
+    .hero h1 { font-size: 1.6rem; }
+    .hero .stats-bar { gap: 1rem; }
+    .stat .num { font-size: 1.3rem; }
+
+    .nav a { padding: 0.75rem 0.85rem; font-size: 0.78rem; }
+
+    .container { padding: 1rem; }
+
+    .jobs-grid { grid-template-columns: 1fr; }
+    .watchlist { grid-template-columns: 1fr; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .vc-grid { grid-template-columns: 1fr; }
+    .salary-grid { grid-template-columns: 1fr; }
+    .cluster-grid { grid-template-columns: 1fr; }
+
+    .job-card { padding: 1rem; }
+    .job-card .title { font-size: 1rem; }
+    .job-card .apply-link {
+      display: flex;
+      padding: 0.65rem 0;
+      font-size: 0.85rem;
+    }
+
+    .urgent-banner { margin: 1rem; padding: 0.85rem 1rem; }
+
+    .section-header { margin-bottom: 1rem; }
+    .section-header h2 { font-size: 1.15rem; }
+
+    .titles-wrap { gap: 0.4rem; }
+    .title-chip { padding: 0.5rem 0.85rem; font-size: 0.8rem; }
+
+    .tips-list li { padding: 0.85rem 0.85rem 0.85rem 3rem; font-size: 0.85rem; }
+    .tips-list li::before { left: 0.75rem; top: 0.85rem; }
+
+    .lot14-grid { gap: 0.4rem; }
+    .lot14-chip { padding: 0.4rem 0.75rem; font-size: 0.75rem; }
+  }
+
+  /* Small phones */
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 1.35rem; }
+    .hero .stats-bar { flex-wrap: wrap; gap: 0.75rem; }
+    .stat { min-width: 70px; }
+    .nav a { padding: 0.7rem 0.65rem; font-size: 0.72rem; }
+  }
+
+  /* Touch device: no hover, make cards have subtle bg */
+  @media (hover: none) {
+    .job-card:hover { transform: none; border-color: var(--border); }
+    .job-card:active { border-color: var(--accent); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <h1>Adelaide <span>PM Jobs</span> Board</h1>
+  <p class="subtitle">Product Manager roles in Adelaide, South Australia. Compiled 2 April 2026.</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="num">17+</div><div class="label">Active Roles</div></div>
+    <div class="stat"><div class="num">47</div><div class="label">SEEK Listings</div></div>
+    <div class="stat"><div class="num">753</div><div class="label">Indeed SA</div></div>
+    <div class="stat"><div class="num">119</div><div class="label">Lot 14 Companies</div></div>
+  </div>
+</header>
+
+<!-- Urgent banner -->
+<div class="urgent-banner">
+  <h3>Time-Sensitive</h3>
+  <ul>
+    <li><strong>APS Graduate Programs close 8-13 April 2026</strong> &mdash; <a href="https://content.apsjobs.gov.au/career-pathways/graduate-programs" target="_blank">Apply now</a></li>
+    <li><strong>BAE Systems Senior Product Owner closes 15 April 2026</strong></li>
+    <li><strong>Qantas Innovation Centre</strong> is actively filling roles right now</li>
+  </ul>
+</div>
+
+<!-- Nav -->
+<div class="nav-wrapper">
+  <nav class="nav">
+    <a href="#active" class="active">Active Roles</a>
+    <a href="#watchlist">Watchlist</a>
+    <a href="#remote">Remote</a>
+    <a href="#boards">Job Boards</a>
+    <a href="#vcs">VCs &amp; Investors</a>
+    <a href="#accelerators">Accelerators</a>
+    <a href="#community">Community</a>
+    <a href="#salaries">Salaries</a>
+    <a href="#tips">Tips</a>
+  </nav>
+</div>
+
+<div class="container">
+
+<!-- Active Roles -->
+<section id="active">
+  <div class="section-header">
+    <h2>Currently Hiring</h2>
+    <span class="badge green">Confirmed Active</span>
+  </div>
+  <div class="jobs-grid">
+
+    <div class="job-card">
+      <div class="company">Qantas</div>
+      <div class="title">Product Innovation Centre (Multiple PM Roles)</div>
+      <div class="meta">
+        <span class="tag location">Adelaide CBD</span>
+        <span class="tag level">Various</span>
+        <span class="tag hot">400+ roles planned</span>
+      </div>
+      <div class="desc">New purpose-built technology and innovation centre opened March 2026. Product managers, digital experience designers, software engineers, and data/AI specialists.</div>
+      <a class="apply-link" href="https://careers.qantas.com/" target="_blank">Apply on Qantas Careers <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Fivecast</div>
+      <div class="title">Technical Product Manager</div>
+      <div class="meta">
+        <span class="tag location">Adelaide HQ, hybrid</span>
+        <span class="tag level">Mid-Senior (5+ yrs)</span>
+      </div>
+      <div class="desc">OSINT/AI intelligence platform. Requires Australian citizenship (NV1 clearance eligibility), Bachelor's in CS or related. Works across Product Dev, Ops, Marketing &amp; Sales.</div>
+      <a class="apply-link" href="https://www.fivecast.com/careers/job-vacancies/" target="_blank">Apply on Fivecast <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Myriota</div>
+      <div class="title">Product Manager</div>
+      <div class="meta">
+        <span class="tag location">Adelaide, Lot Fourteen</span>
+        <span class="tag level">Mid-level</span>
+      </div>
+      <div class="desc">Satellite IoT company ($71.6M raised). Drive commercial and functional success of IoT solutions, lead product roadmap, new features and innovation.</div>
+      <a class="apply-link" href="https://myriota.com/careers-and-culture/" target="_blank">Apply on Myriota <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">BAE Systems</div>
+      <div class="title">Senior Product Owner</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Senior</span>
+        <span class="tag closing">Closes 15 Apr</span>
+      </div>
+      <div class="desc">Hunter Class Frigate Program. Requires engineering degree, systems engineering experience, Australian Defence Security Clearance (NV1 preferred). Hybrid + 9-day fortnight.</div>
+      <a class="apply-link" href="https://www.seek.com.au/BAE-Systems-jobs" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">SA Government</div>
+      <div class="title">Product Manager, Digital Transformation (ASO8)</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Senior</span>
+      </div>
+      <div class="desc">Lead implementation of Skills SA Salesforce solution (mySkillsSA) for Department of State Development.</div>
+      <a class="apply-link" href="https://www.iworkfor.sa.gov.au/" target="_blank">Apply on I WORK FOR SA <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">SA Government</div>
+      <div class="title">Agile BA / Product Owner (Salesforce Practice)</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Mid-level</span>
+      </div>
+      <div class="desc">SA Government Salesforce practice team.</div>
+      <a class="apply-link" href="https://www.iworkfor.sa.gov.au/" target="_blank">Apply on I WORK FOR SA <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">SA Government</div>
+      <div class="title">Senior BA / Product Owner (Fisheries &amp; Aquaculture)</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Mid-Senior</span>
+        <span class="tag closing">Contract</span>
+      </div>
+      <div class="desc">Deliver online forms and digital solutions for Fisheries &amp; Aquaculture projects.</div>
+      <a class="apply-link" href="https://www.iworkfor.sa.gov.au/" target="_blank">Apply on I WORK FOR SA <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Dept for Education</div>
+      <div class="title">Product Owner (ASO7/ASO8)</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Mid-Senior</span>
+      </div>
+      <div class="desc">International Education Services.</div>
+      <a class="apply-link" href="https://www.iworkfor.sa.gov.au/" target="_blank">Apply on I WORK FOR SA <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Leader Computers</div>
+      <div class="title">Product Manager (Cybersecurity/LTE/Power)</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Mid-level</span>
+      </div>
+      <div class="desc">National IT distributor. Recently posted.</div>
+      <a class="apply-link" href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Bendigo Bank</div>
+      <div class="title">Senior Product Manager, Business &amp; Agribusiness Lending</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Senior</span>
+        <span class="tag hot">Just posted</span>
+      </div>
+      <div class="desc">Business lending products. Posted 2 April 2026.</div>
+      <a class="apply-link" href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Atmos Group</div>
+      <div class="title">Product Owner</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Mid-level</span>
+      </div>
+      <div class="desc">Cyber/privacy/digital risk advisory firm. Posted ~25 March 2026.</div>
+      <a class="apply-link" href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">EY</div>
+      <div class="title">Product Portfolio Lead</div>
+      <div class="meta">
+        <span class="tag location">Adelaide / flexible</span>
+        <span class="tag level">Senior</span>
+      </div>
+      <div class="desc">Strategy, UX, development and deployment.</div>
+      <a class="apply-link" href="https://au.linkedin.com/jobs/view/product-management-product-portfolio-lead-at-ey-2812786131" target="_blank">Apply on LinkedIn <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Flywire</div>
+      <div class="title">Senior Product Manager I (Student Financial Software)</div>
+      <div class="meta">
+        <span class="tag location">Greater Adelaide, hybrid</span>
+        <span class="tag level">Senior (8+ yrs)</span>
+      </div>
+      <div class="desc">Student Financial Software for APAC region. Niche higher education finance experience preferred.</div>
+      <a class="apply-link" href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Wine/Beverage Co.</div>
+      <div class="title">Product Manager</div>
+      <div class="meta">
+        <span class="tag location">Adelaide CBD, hybrid</span>
+        <span class="tag level">Mid-level</span>
+      </div>
+      <div class="desc">Iconic SA beverage portfolio. Staff wine allowance.</div>
+      <a class="apply-link" href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Family-Owned Manufacturer</div>
+      <div class="title">Product Manager</div>
+      <div class="meta">
+        <span class="tag location">Adelaide south suburbs</span>
+        <span class="tag level">Mid-level</span>
+        <span class="tag hot">New role</span>
+      </div>
+      <div class="desc">Newly created role. Product data and Product Hub rollout at values-led Australian manufacturer.</div>
+      <a class="apply-link" href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Digital Product Agency</div>
+      <div class="title">Product Manager</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Mid-level</span>
+      </div>
+      <div class="desc">Discovery to launch.</div>
+      <a class="apply-link" href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Ventia</div>
+      <div class="title">Business Analyst (Digital)</div>
+      <div class="meta">
+        <span class="tag location">Adelaide CBD</span>
+        <span class="tag level">Mid-level</span>
+        <span class="tag closing">Fixed term to Dec 2027</span>
+      </div>
+      <div class="desc">Digital BA role, PM-adjacent.</div>
+      <a class="apply-link" href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Apply on SEEK <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="job-card">
+      <div class="company">Hays Client</div>
+      <div class="title">Digital Product Delivery Lead</div>
+      <div class="meta">
+        <span class="tag location">Adelaide</span>
+        <span class="tag level">Senior</span>
+        <span class="tag closing">6-month contract</span>
+      </div>
+      <div class="desc">Leading digital product delivery for a global resources organisation.</div>
+      <a class="apply-link" href="https://www.hays.com.au/" target="_blank">Register with Hays <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <!-- Defence cluster -->
+    <div class="cluster-card">
+      <h3>Defence Sector - Various Product/Project Manager Roles</h3>
+      <div class="cluster-grid">
+        <div class="cluster-item">
+          <div class="name">Lockheed Martin</div>
+          <div class="info">15 jobs in Adelaide</div>
+          <a href="https://www.lockheedmartin.com.au/careers" target="_blank">Careers page</a>
+        </div>
+        <div class="cluster-item">
+          <div class="name">Naval Group Australia</div>
+          <div class="info">Active Adelaide listings</div>
+          <a href="https://www.seek.com.au/Naval-Group-Australia-jobs" target="_blank">SEEK listings</a>
+        </div>
+        <div class="cluster-item">
+          <div class="name">Saab Australia</div>
+          <div class="info">Job openings available</div>
+          <a href="https://www.saab.com/career/job-opportunities" target="_blank">Careers page</a>
+        </div>
+        <div class="cluster-item">
+          <div class="name">ASC (Submarine Corp)</div>
+          <div class="info">Project management roles</div>
+          <a href="https://www.asc.com.au/careers" target="_blank">Careers page</a>
+        </div>
+        <div class="cluster-item">
+          <div class="name">Nova Systems</div>
+          <div class="info">4 jobs in Adelaide</div>
+          <a href="https://www.novasystems.com/au/careers" target="_blank">Careers page</a>
+        </div>
+        <div class="cluster-item">
+          <div class="name">Accenture Defence Hub</div>
+          <div class="info">2,000 jobs planned (5 yrs)</div>
+          <a href="https://www.accenture.com/au-en/careers" target="_blank">Careers page</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Watchlist -->
+<section id="watchlist">
+  <div class="section-header">
+    <h2>High-Potential Companies</h2>
+    <span class="badge orange">Check Regularly</span>
+  </div>
+  <div class="watchlist">
+    <div class="watch-card">
+      <div class="name">Splose</div>
+      <div class="sector">HealthTech (Allied Health)</div>
+      <div class="funding">$46M (Spectrum Equity)</div>
+      <a href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">Check SEEK / LinkedIn</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Fleet Space Technologies</div>
+      <div class="sector">Space / Satellite</div>
+      <div class="funding">$175M (Series D)</div>
+      <a href="https://www.fleetspace.com/careers" target="_blank">fleetspace.com/careers</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Lumary</div>
+      <div class="sector">HealthTech (Aged Care / NDIS)</div>
+      <div class="funding">$30.6M (Artesian, OneVentures, Salesforce)</div>
+      <a href="https://lumary.com/careers/" target="_blank">lumary.com/careers</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Personify Care</div>
+      <div class="sector">HealthTech</div>
+      <div class="funding">VC-backed</div>
+      <a href="https://personifycare.com/about/careers/" target="_blank">personifycare.com/careers</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Pearler.ai</div>
+      <div class="sector">AI</div>
+      <div class="funding">SAVCF-backed</div>
+      <a href="https://www.linkedin.com/" target="_blank">Check LinkedIn</a>
+      <div class="hiring-badge">Actively hiring product, design, eng</div>
+    </div>
+    <div class="watch-card">
+      <div class="name">Valiant Finance</div>
+      <div class="sector">Fintech</div>
+      <div class="funding">VC-backed</div>
+      <a href="https://www.valiantfinance.com/careers" target="_blank">valiantfinance.com/careers</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Maptek</div>
+      <div class="sector">Mining Tech (40+ years)</div>
+      <div class="funding">Established</div>
+      <a href="https://www.maptek.com/careers/" target="_blank">maptek.com/careers</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Codan</div>
+      <div class="sector">Communications / Electronics</div>
+      <div class="funding">ASX-listed</div>
+      <a href="https://www.seek.com.au/Codan-jobs" target="_blank">SEEK listings</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Makers Empire</div>
+      <div class="sector">EdTech (3D printing)</div>
+      <div class="funding">VC-backed</div>
+      <a href="https://www.linkedin.com/" target="_blank">Check LinkedIn</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Kindship</div>
+      <div class="sector">Social Network (NDIS families)</div>
+      <div class="funding">SAVCF-backed</div>
+      <a href="https://www.linkedin.com/" target="_blank">Check LinkedIn</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Val.ai</div>
+      <div class="sector">AI</div>
+      <div class="funding">SAVCF-backed</div>
+      <a href="https://www.linkedin.com/" target="_blank">Check LinkedIn</a>
+    </div>
+    <div class="watch-card">
+      <div class="name">Biome Bank</div>
+      <div class="sector">BioTech</div>
+      <div class="funding">SAVCF-backed</div>
+      <a href="https://www.linkedin.com/" target="_blank">Check LinkedIn</a>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;">
+    <div class="section-header">
+      <h2>Lot Fourteen Tenants</h2>
+      <span class="badge blue">119 companies</span>
+    </div>
+    <div class="lot14-grid">
+      <span class="lot14-chip">Amazon Web Services</span>
+      <span class="lot14-chip">Cisco</span>
+      <span class="lot14-chip">Google Cloud</span>
+      <span class="lot14-chip">Microsoft Azure</span>
+      <span class="lot14-chip">Commonwealth Bank</span>
+      <span class="lot14-chip">Australian Space Agency</span>
+      <span class="lot14-chip">AU Cyber Collaboration Centre</span>
+      <span class="lot14-chip">Archer Materials</span>
+      <span class="lot14-chip">Clevertar</span>
+      <span class="lot14-chip">CGI Inc.</span>
+      <span class="lot14-chip">Bechtel</span>
+      <span class="lot14-chip">Bombardier Defense</span>
+    </div>
+    <p style="margin-top:0.75rem;font-size:0.82rem;color:var(--text-muted);">
+      <a href="https://lotfourteen.com.au/job-portal/" target="_blank" style="color:var(--accent-light);text-decoration:none;">lotfourteen.com.au/job-portal</a>
+    </p>
+  </div>
+</section>
+
+<!-- Remote -->
+<section id="remote">
+  <div class="section-header">
+    <h2>Remote-Friendly</h2>
+    <span class="badge green">Work from Adelaide</span>
+  </div>
+  <div class="jobs-grid">
+    <div class="job-card">
+      <div class="company">Atlassian</div>
+      <div class="title">Associate Product Manager (APM) Program</div>
+      <div class="meta">
+        <span class="tag remote">Remote AU/NZ</span>
+        <span class="tag level">Graduate / Entry</span>
+      </div>
+      <div class="desc">Two 12-month rotations across Atlassian products. Highly competitive. Requires degree completed within last 2 years. Applications typically open mid-year for January start.</div>
+      <a class="apply-link" href="https://www.atlassian.com/company/careers/graduates/apm" target="_blank">Apply on Atlassian <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="job-card">
+      <div class="company">Canva</div>
+      <div class="title">Product Manager / Senior PM (Content Safety)</div>
+      <div class="meta">
+        <span class="tag remote">Remote Australia</span>
+        <span class="tag level">Mid-Senior</span>
+      </div>
+      <div class="desc">Has an Adelaide co-working hub. Check for remote-eligible PM roles across all teams.</div>
+      <a class="apply-link" href="https://www.lifeatcanva.com/en/locations/australia/" target="_blank">Apply on Canva <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="job-card">
+      <div class="company">Sapyen</div>
+      <div class="title">Product Operations Associate</div>
+      <div class="meta">
+        <span class="tag remote">Remote AU</span>
+        <span class="tag level">Junior / Associate</span>
+      </div>
+      <div class="desc">One of the few junior-level remote PM-adjacent roles currently open.</div>
+      <a class="apply-link" href="https://wellfound.com/role/l/product-manager/australia" target="_blank">Check Wellfound <svg class="arrow-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+  <div style="margin-top:1rem;">
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem;font-weight:600;">Other remote-friendly AU companies to watch:</p>
+    <div class="lot14-grid">
+      <a class="lot14-chip" href="https://www.cultureamp.com/company/careers" target="_blank" style="text-decoration:none;">Culture Amp</a>
+      <a class="lot14-chip" href="https://safetyculture.com/careers" target="_blank" style="text-decoration:none;">SafetyCulture</a>
+      <span class="lot14-chip">Employment Hero</span>
+      <span class="lot14-chip">Go1</span>
+      <span class="lot14-chip">Buildkite</span>
+    </div>
+  </div>
+</section>
+
+<!-- Job Boards -->
+<section id="boards">
+  <div class="section-header">
+    <h2>Job Boards &amp; Aggregators</h2>
+  </div>
+
+  <h3 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem;font-weight:600;">General</h3>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="icon job">S</div>
+      <div>
+        <div class="rname">SEEK</div>
+        <div class="rnote">47+ PM roles in Adelaide</div>
+        <a href="https://www.seek.com.au/product-manager-jobs/in-All-Adelaide-SA" target="_blank">seek.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon job">I</div>
+      <div>
+        <div class="rname">Indeed</div>
+        <div class="rnote">753 PM roles in SA</div>
+        <a href="https://au.indeed.com/q-product-manager-l-Adelaide-SA-jobs.html" target="_blank">indeed.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon job">in</div>
+      <div>
+        <div class="rname">LinkedIn</div>
+        <div class="rnote">3,000+ PM roles Australia-wide</div>
+        <a href="https://au.linkedin.com/jobs/product-manager-jobs" target="_blank">linkedin.com/jobs</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon job">G</div>
+      <div>
+        <div class="rname">Glassdoor</div>
+        <div class="rnote">Salary data + reviews</div>
+        <a href="https://www.glassdoor.com.au/Job/adelaide-product-manager-jobs.htm" target="_blank">glassdoor.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon job">J</div>
+      <div>
+        <div class="rname">Jora</div>
+        <div class="rnote">~193 PM-related roles in Adelaide</div>
+        <a href="https://au.jora.com/Product-Manager-jobs-in-Adelaide-SA" target="_blank">jora.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon job">A</div>
+      <div>
+        <div class="rname">Adzuna</div>
+        <div class="rnote">~52 PM roles in Adelaide region</div>
+        <a href="https://www.adzuna.com.au/adelaide-region/product-manager" target="_blank">adzuna.com.au</a>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.25rem 0 0.75rem;font-weight:600;">Startup-Specific</h3>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="icon startup">W</div>
+      <div>
+        <div class="rname">Wellfound (AngelList)</div>
+        <div class="rnote">Single-profile apply, startup focus</div>
+        <a href="https://wellfound.com/role/l/product-manager/australia" target="_blank">wellfound.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon startup">S</div>
+      <div>
+        <div class="rname">Startmate Jobs</div>
+        <div class="rnote">AU/NZ startup ecosystem</div>
+        <a href="https://www.startmate.com/" target="_blank">startmate.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon startup">B</div>
+      <div>
+        <div class="rname">Blackbird Jobs</div>
+        <div class="rnote">1,209 jobs across portfolio</div>
+        <a href="https://jobs.blackbird.vc/jobs" target="_blank">jobs.blackbird.vc</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon startup">A</div>
+      <div>
+        <div class="rname">AirTree Jobs</div>
+        <div class="rnote">100+ portfolio companies</div>
+        <a href="https://jobs.airtree.vc/jobs" target="_blank">jobs.airtree.vc</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon startup">E</div>
+      <div>
+        <div class="rname">EVP Jobs</div>
+        <div class="rnote">Lumary + Splose investor</div>
+        <a href="https://jobs.evp.com.au/jobs" target="_blank">jobs.evp.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon startup">A</div>
+      <div>
+        <div class="rname">Antler Careers</div>
+        <div class="rnote">765 active jobs, filter by AU</div>
+        <a href="https://careers.antler.co" target="_blank">careers.antler.co</a>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.25rem 0 0.75rem;font-weight:600;">Government &amp; Defence</h3>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="icon govt">SA</div>
+      <div>
+        <div class="rname">I WORK FOR SA</div>
+        <div class="rnote">SA Government roles. Set alerts for "product"</div>
+        <a href="https://www.iworkfor.sa.gov.au/" target="_blank">iworkfor.sa.gov.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon govt">D</div>
+      <div>
+        <div class="rname">Defence SA</div>
+        <div class="rnote">Defence industry directory</div>
+        <a href="https://defencesa.com/" target="_blank">defencesa.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon govt">F</div>
+      <div>
+        <div class="rname">APS Jobs</div>
+        <div class="rnote">Federal govt roles in Adelaide</div>
+        <a href="https://www.apsjobs.gov.au/" target="_blank">apsjobs.gov.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon govt">S</div>
+      <div>
+        <div class="rname">Space Talent</div>
+        <div class="rnote">Space industry jobs</div>
+        <a href="https://jobs.spacetalent.org/" target="_blank">spacetalent.org</a>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.25rem 0 0.75rem;font-weight:600;">Recruitment Agencies (Adelaide offices)</h3>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="icon agency">H</div>
+      <div>
+        <div class="rname">Hays</div>
+        <div class="rnote">Tech/Digital. 38 Adelaide roles</div>
+        <a href="https://www.hays.com.au/" target="_blank">hays.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon agency">R</div>
+      <div>
+        <div class="rname">Robert Half</div>
+        <div class="rnote">Technology / Finance</div>
+        <a href="https://www.roberthalf.com.au/" target="_blank">roberthalf.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon agency">R</div>
+      <div>
+        <div class="rname">Randstad</div>
+        <div class="rnote">Technology</div>
+        <a href="https://www.randstad.com.au/" target="_blank">randstad.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon agency">P</div>
+      <div>
+        <div class="rname">Peoplebank</div>
+        <div class="rnote">IT &amp; Digital specialist</div>
+        <a href="https://www.peoplebank.com.au/" target="_blank">peoplebank.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon agency">p</div>
+      <div>
+        <div class="rname">people2people</div>
+        <div class="rnote">Broad (Adelaide office)</div>
+        <a href="https://www.people2people.com.au/" target="_blank">people2people.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon agency">H</div>
+      <div>
+        <div class="rname">Hudson</div>
+        <div class="rnote">Professional services</div>
+        <a href="https://www.hudson.com/" target="_blank">hudson.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VCs -->
+<section id="vcs">
+  <div class="section-header">
+    <h2>VC &amp; Investor Ecosystem</h2>
+  </div>
+
+  <h3 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem;font-weight:600;">South Australia-Based</h3>
+  <div class="vc-grid">
+    <div class="vc-card">
+      <div class="name">SAVCF (managed by Artesian)</div>
+      <div class="focus">$50M fund: B2B software, space, cyber, defence, health</div>
+      <div class="portfolio">10 investments: Fivecast, Fleet Space, Val.ai, Pearler.ai, Lumary, Biome Bank, Kindship, Myriota, Ferronova, Kid Sense</div>
+    </div>
+    <div class="vc-card">
+      <div class="name">Eastend Ventures</div>
+      <div class="focus">$13M raised (targeting $50M). SA/WA/QLD B2B tech</div>
+      <div class="portfolio">Adelaide's first ESVCLP. Portfolio: Hyprfire, Pickstar, Priori Analytica</div>
+    </div>
+    <div class="vc-card">
+      <div class="name">Southern Angels</div>
+      <div class="focus">Angel group: tech, life science, biotech</div>
+      <div class="portfolio">Adelaide-based, AU startups only. 30 investments</div>
+    </div>
+    <div class="vc-card">
+      <div class="name">Southmore Capital</div>
+      <div class="focus">Early-stage, since 2006</div>
+      <div class="portfolio">Adelaide-based, $800M+ shareholder value created</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.25rem 0 0.75rem;font-weight:600;">National VCs with Adelaide Portfolio Companies</h3>
+  <div class="vc-grid">
+    <div class="vc-card">
+      <div class="name">Blackbird Ventures</div>
+      <div class="portfolio">Fleet Space Technologies</div>
+      <a href="https://jobs.blackbird.vc" target="_blank">jobs.blackbird.vc</a>
+    </div>
+    <div class="vc-card">
+      <div class="name">AirTree Ventures</div>
+      <div class="portfolio">Check for Adelaide filter</div>
+      <a href="https://jobs.airtree.vc" target="_blank">jobs.airtree.vc</a>
+    </div>
+    <div class="vc-card">
+      <div class="name">Main Sequence (CSIRO)</div>
+      <div class="portfolio">Fivecast (investor)</div>
+    </div>
+    <div class="vc-card">
+      <div class="name">OneVentures</div>
+      <div class="portfolio">Lumary (lead $17M round)</div>
+      <a href="https://one-ventures.com.au/" target="_blank">one-ventures.com.au</a>
+    </div>
+    <div class="vc-card">
+      <div class="name">EVP</div>
+      <div class="portfolio">Lumary + Splose (early investor in both)</div>
+      <a href="https://jobs.evp.com.au/jobs" target="_blank">jobs.evp.com.au</a>
+    </div>
+    <div class="vc-card">
+      <div class="name">Salesforce Ventures</div>
+      <div class="portfolio">Lumary (investor)</div>
+    </div>
+    <div class="vc-card">
+      <div class="name">Ten Eleven Ventures</div>
+      <div class="portfolio">Fivecast (lead Series A). US cybersecurity VC</div>
+    </div>
+  </div>
+</section>
+
+<!-- Accelerators -->
+<section id="accelerators">
+  <div class="section-header">
+    <h2>Accelerators &amp; Incubators</h2>
+  </div>
+
+  <h3 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem;font-weight:600;">Adelaide-Based</h3>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="icon community">S</div>
+      <div>
+        <div class="rname">Stone &amp; Chalk Adelaide</div>
+        <div class="rnote">60+ startups at Lot Fourteen</div>
+        <a href="https://www.stoneandchalk.com.au/adelaide-startups" target="_blank">stoneandchalk.com.au</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">F</div>
+      <div>
+        <div class="rname">Flinders NVI (eNVIsion)</div>
+        <div class="rnote">Tonsley Innovation District. Incubator + accelerator</div>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">U</div>
+      <div>
+        <div class="rname">UniSA ICC</div>
+        <div class="rnote">100+ resident startups since 2015</div>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">V</div>
+      <div>
+        <div class="rname">Venture Catalyst</div>
+        <div class="rnote">6-month accelerator with workshops, mentoring, funding</div>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">I</div>
+      <div>
+        <div class="rname">Innovyz</div>
+        <div class="rnote">Accelerator + incubator + VC since 2009</div>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">F</div>
+      <div>
+        <div class="rname">Founder Institute Adelaide</div>
+        <div class="rnote">Spring 2026 cohort currently open</div>
+        <a href="https://fi.co/" target="_blank">fi.co</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">T</div>
+      <div>
+        <div class="rname">ThincLab (Adelaide Uni)</div>
+        <div class="rnote">Incubator with ThincSeed accelerator</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.25rem 0 0.75rem;font-weight:600;">National (Apply from Adelaide)</h3>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="icon startup">S</div>
+      <div>
+        <div class="rname">Startmate</div>
+        <div class="rnote">300+ startups, $4.5B portfolio value</div>
+        <a href="https://www.startmate.com/" target="_blank">startmate.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon startup">A</div>
+      <div>
+        <div class="rname">Antler Australia</div>
+        <div class="rnote">100+ AU portfolio companies. 11-week program</div>
+        <a href="https://www.antler.co/residency/australia" target="_blank">antler.co</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon startup">M</div>
+      <div>
+        <div class="rname">muru-D (Telstra)</div>
+        <div class="rnote">127 portfolio companies</div>
+        <a href="https://muru-d.com/" target="_blank">muru-d.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon startup">B</div>
+      <div>
+        <div class="rname">BlueChilli</div>
+        <div class="rnote">114 portfolio companies</div>
+        <a href="https://www.bluechilli.com/" target="_blank">bluechilli.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Community -->
+<section id="community">
+  <div class="section-header">
+    <h2>PM Communities &amp; Networking</h2>
+  </div>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <div class="icon community">P</div>
+      <div>
+        <div class="rname">ProductTank Adelaide</div>
+        <div class="rnote">Local PM meetups</div>
+        <a href="https://www.meetup.com/" target="_blank">Search Meetup.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">M</div>
+      <div>
+        <div class="rname">Mind the Product</div>
+        <div class="rnote">200,000+ members, job board with 31+ roles</div>
+        <a href="https://www.mindtheproduct.com/" target="_blank">mindtheproduct.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">P</div>
+      <div>
+        <div class="rname">Product Anonymous</div>
+        <div class="rnote">AU PM community with Slack workspace</div>
+        <a href="https://productanonymous.com/" target="_blank">productanonymous.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">M</div>
+      <div>
+        <div class="rname">Mind the Product Slack</div>
+        <div class="rnote">30k members, #careers channel</div>
+        <a href="https://www.mindtheproduct.com/" target="_blank">mindtheproduct.com</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">S</div>
+      <div>
+        <div class="rname">SouthStart</div>
+        <div class="rnote">Adelaide's startup conference (Resonance 2026)</div>
+        <a href="https://southstart.co/" target="_blank">southstart.co</a>
+      </div>
+    </div>
+    <div class="resource-card">
+      <div class="icon community">A</div>
+      <div>
+        <div class="rname">Startup Adelaide</div>
+        <div class="rnote">Local ecosystem networking</div>
+        <a href="https://www.meetup.com/" target="_blank">Meetup / LinkedIn groups</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Salaries -->
+<section id="salaries">
+  <div class="section-header">
+    <h2>Salary Benchmarks</h2>
+  </div>
+  <div class="salary-grid">
+    <div class="salary-card">
+      <div class="role">Product Manager (Adelaide CBD)</div>
+      <div class="salary-bar-track"><div class="salary-bar-fill" style="width:82%"></div></div>
+      <div class="salary-vals"><span>$120k</span><span class="highlight">$147,141/yr</span><span>$180k</span></div>
+    </div>
+    <div class="salary-card">
+      <div class="role">Senior Product Manager</div>
+      <div class="salary-bar-track"><div class="salary-bar-fill" style="width:90%"></div></div>
+      <div class="salary-vals"><span>$140k</span><span class="highlight">~$160-180k/yr</span><span>$200k</span></div>
+    </div>
+    <div class="salary-card">
+      <div class="role">Associate / Junior PM</div>
+      <div class="salary-bar-track"><div class="salary-bar-fill" style="width:55%"></div></div>
+      <div class="salary-vals"><span>$80k</span><span class="highlight">~$90-110k/yr</span><span>$130k</span></div>
+    </div>
+    <div class="salary-card">
+      <div class="role">Product Owner</div>
+      <div class="salary-bar-track"><div class="salary-bar-fill" style="width:75%"></div></div>
+      <div class="salary-vals"><span>$110k</span><span class="highlight">~$130-150k/yr</span><span>$170k</span></div>
+    </div>
+  </div>
+  <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem;">Source: SEEK, Indeed, Glassdoor (2026 data)</p>
+
+  <div style="margin-top:1.5rem;">
+    <div class="section-header">
+      <h2>Adjacent Role Titles to Search</h2>
+    </div>
+    <div class="titles-wrap">
+      <span class="title-chip">Product Owner</span>
+      <span class="title-chip">Business Analyst <span class="count">311+ in Adelaide</span></span>
+      <span class="title-chip">Digital Product Manager</span>
+      <span class="title-chip">Technical Product Manager</span>
+      <span class="title-chip">Product Analyst</span>
+      <span class="title-chip">Associate Product Manager</span>
+      <span class="title-chip">Graduate Product Manager</span>
+      <span class="title-chip">Junior Product Manager</span>
+      <span class="title-chip">Product Development Manager</span>
+      <span class="title-chip">Delivery Manager</span>
+      <span class="title-chip">Scrum Master <span class="count">pathway to PM</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- Tips -->
+<section id="tips">
+  <div class="section-header">
+    <h2>Tips for Adelaide PM Job Search</h2>
+  </div>
+  <ol class="tips-list">
+    <li><strong>Defence clearance is a differentiator.</strong> Many Adelaide PM roles require or prefer Australian citizenship + NV1 clearance eligibility.</li>
+    <li><strong>Qantas is the big opportunity right now.</strong> 400+ tech roles being created at the new Innovation Centre. Check weekly.</li>
+    <li><strong>SAVCF portfolio companies</strong> are the core Adelaide startup ecosystem. Network into these 10 companies directly.</li>
+    <li><strong>Lot Fourteen is the hub.</strong> Attend events, join Stone &amp; Chalk, get visible in the ecosystem.</li>
+    <li><strong>Set up alerts</strong> on SEEK, LinkedIn, and I WORK FOR SA for "product manager" + Adelaide.</li>
+    <li><strong>Consider adjacent titles.</strong> "Product Owner" and "Business Analyst" have far more Adelaide listings (311+ BA roles vs 47 PM roles).</li>
+    <li><strong>Remote roles expand options massively.</strong> Atlassian APM program is specifically designed for graduates.</li>
+    <li><strong>Recruitment agencies</strong> (Hays, Peoplebank, Randstad) often have unlisted PM roles. Register with all of them.</li>
+  </ol>
+</section>
+
+</div>
+
+<footer>
+  Compiled 2 April 2026. Data sourced from SEEK, Indeed, LinkedIn, Glassdoor, Jora, Adzuna, Wellfound, company career pages, VC portfolio job boards, and SA Government listings.
+</footer>
+
+<script>
+  // Smooth scroll + active nav
+  document.querySelectorAll('.nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('.nav a').forEach(n => n.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+  // Update active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
